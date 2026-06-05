@@ -1,0 +1,21 @@
+services:
+
+  producer:
+    build: ./producer
+    container_name: producer
+
+    environment:
+      LOG_INTERVAL: 2
+
+    volumes:
+      - ./shared:/shared
+
+  consumer:
+    build: ./consumer
+    container_name: consumer
+
+    volumes:
+      - ./shared:/shared
+
+    depends_on:
+      - producer
